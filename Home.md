@@ -1,8 +1,12 @@
-###LEAP
+### LEAP
 
 LEAP, which stands for Latency-insensitive Environment for Application Programming, is a set of modules that are intended to provide a convenient platform for the development of FPGA-based application.
 
-###Sources
+### Publications
+
+LEAP [papers](../papers) and [talks](../talks).
+
+### Sources
 
 LEAP sources are organized in a hierarchy of repositories:
 * [LEAP-Core](https://github.com/LEAP-Core/leap/wiki) contains the central libraries that manage compilation, I/O and memory.
