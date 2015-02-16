@@ -5,7 +5,7 @@ LEAP, which stands for Latency-insensitive Environment for Application Programmi
 ###Sources
 
 LEAP sources are organized in a hierarchy of repositories:
-* [LEAP-Core](https://github.com/LEAP-Core) contains the central libraries that manage compilation, I/O and memory.
+* [LEAP-Core](https://github.com/LEAP-Core/leap/wiki) contains the central libraries that manage compilation, I/O and memory.
 * [LEAP-Workloads](https://github.com/LEAP-Workloads) holds sample applications written in the LEAP framework.
 
 Compilation of LEAP is also dependent on code from a few other libraries:
