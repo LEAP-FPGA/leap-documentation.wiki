@@ -1,1 +1,1 @@
-Placeholder
+[LEAP overview](https://github.com/LEAP-FPGA/leap-documentation/raw/master/docs/talks/201306-HAsim-ISCA-04-LEAP.pptx)
