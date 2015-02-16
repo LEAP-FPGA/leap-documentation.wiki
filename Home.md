@@ -16,3 +16,7 @@ Compilation of LEAP is also dependent on code from a few other libraries:
 * [AWB - the Architect's Workbench](https://github.com/AWB-Tools/awb) for composing LEAP modules into systems.
 * [asimcore](https://github.com/Asim-Modeling/asimcore) contains some required header files.
 
+### License
+
+LEAP is released under BSD and MIT license terms.
+
