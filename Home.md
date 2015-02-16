@@ -4,7 +4,7 @@ LEAP, which stands for Latency-insensitive Environment for Application Programmi
 
 ### Publications
 
-LEAP [papers](../papers) and [talks](../talks).
+LEAP [papers](papers) and [talks](talks).
 
 ### Sources
 
