@@ -13,7 +13,7 @@ LEAP sources are organized in a hierarchy of repositories:
 * [LEAP-Workloads](https://github.com/LEAP-Workloads) holds sample applications written in the LEAP framework.
 
 Compilation of LEAP is also dependent on code from a few other libraries:
-* [AWB - the Architect's Workbench](https://github.com/AWB-Tools/awb) for composing LEAP modules into systems.
+* [AWB - the Architect's Workbench](https://github.com/AWB-Tools/awb/wiki) for composing LEAP modules into systems.
 * [asimcore](https://github.com/Asim-Modeling/asimcore) contains some required header files.
 
 ### License
