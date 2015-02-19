@@ -1,6 +1,6 @@
 ### LEAP
 
-LEAP, which stands for Latency-insensitive Environment for Application Programming, is a set of modules that are intended to provide a convenient platform for the development of FPGA-based application.
+LEAP, which stands for Latency-insensitive Environment for Application Programming, is a set of modules that are intended to provide a convenient platform for the development of FPGA-based applications.
 
 ### Publications
 
