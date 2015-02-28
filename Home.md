@@ -2,6 +2,10 @@
 
 The Latency-insensitive Environment for Application Programming (LEAP) is a set of modules that provide a convenient platform for the development of FPGA-based applications.
 
+### Releases
+
+The latest LEAP release is version [15.02](https://github.com/LEAP-Core/leap/wiki/v15.02).  Debian packages are available for Ubuntu 14.04 "Trusty".
+
 ### Publications
 
 LEAP [papers](papers) and [talks](talks).
