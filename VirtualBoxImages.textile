@@ -1,0 +1,19 @@
+h1. VirtualBox Images
+
+Each image is preloaded with a user "leap" with password "leap"
+
+* "Ubuntu 12.04 -- LEAP 14.08":http://asim.csail.mit.edu/download/vmware/leap-14.08.ova  (2.4GB)
+* "Ubuntu 14.04 -- LEAP 15.02":http://asim.csail.mit.edu/download/vmware/leap-15.02.ova  (2.3GB)
+
+Each virtual machine is pre-loaded with the Ubuntu installation of LEAP.  A setup script is located in ~leap/leap-setup.  This script can be used as a template for setting up the various CAD tools required by LEAP, including Bluespec.  You will need to modify this script to include any license files you require. 
+
+h2. Troubleshooting
+
+h3. Non-functioning USB Devices
+
+Virtualbox doesn't install properly on Ubuntu based machines, and in some cases this can lead to USB peripherals not functioning properly. You must create the group vboxusers and add yourself to it to patch the issue.
+
+h3. BIOS modification
+
+To run 64-bit virtual machines, you may need to enable virtualization support in your BIOS. 
+

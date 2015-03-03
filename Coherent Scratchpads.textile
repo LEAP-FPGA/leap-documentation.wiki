@@ -1,0 +1,3 @@
+h1. Coherent Scratchpads
+
+h2. Declaring Coherent Scratchpads

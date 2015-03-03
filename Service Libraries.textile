@@ -1,0 +1,24 @@
+h1. Service Libraries
+
+h2. Service Library Architecture
+
+There are two types of LEAP services: those which interface to a [[device|Virtual Devices]], and those which provide a centralized service, multiplexing that service among many clients.  Sometimes, for example in the case of [[memory|Central Cache]], both styles are used in the same service may use both paradigms, that is multiplexing a physical device among many clients. This section outlines the construction of a multiplexed service. Virtual devices are discussed [[here|Virtual Devices]].
+
+LEAP services typically take on a client-server architecture, in which a single, central server handles the requests of many clients. This arrangement is shown below. 
+
+
+
+To support this distributed client-server model, most services use [[LEAP Chains|Soft_connections#Chain]].  Services that require knowledge of _which_ client is making a request, for example, so that a response may be sent to that client, use [[addressable rings|Addressable Rings]].
+
+h2. Available Services
+
+Most LEAP service controllers are instantiated automatically by LEAP, in 
+
+* [[STDIO]]
+* [[Dynamic parameters]]
+* [[Debugging support]]
+* [[Distributed Locks]]
+* [[LEAP Statistics|Stats]]
+* [[LEAP Assertions|Assertions]]
+* [[Distributed Barriers]]
+

@@ -1,0 +1,10 @@
+h1. Device Serial Numbers
+
+Some deployments include multiple FPGAs. In order to disambiguate the FPGAs, [[leap-fpga-ctrl]] requires a serial number string.
+
+
+h2. Xilinx
+
+!impact.png!
+
+The above screen shot shows how to obtain serial numbers for the VC707.  In this case, there are two FPGAs visible to impact. The Cable Communications Setup window is available in the "Output" menu.

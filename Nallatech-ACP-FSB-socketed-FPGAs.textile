@@ -1,0 +1,55 @@
+h1. Nallatech ACP FSB-socketed FPGAs
+
+This project provides code to implement the virtual and physical platforms for the ACP platform.
+
+
+h2. Physical devices supported
+
+* FSB memory
+* Local SRAM
+
+
+h2. System-wide installation instructions (Preliminary/Incomplete)
+
+h3. General awb installation
+
+Do the following steps of an [[awb/asimcore installation|https://github.com/AWB-Tools/awb/wiki//home]]:
+* [[System-wide installation|https://github.com/AWB-Tools/awb/wiki//awb-installation]]
+* [[User setup|https://github.com/AWB-Tools/awb/wiki//awb-setup]]
+* [[Create a workspace|https://github.com/AWB-Tools/awb/wiki//awb-example-setup-command-line]]
+
+h3. Install the FPGA control program/drivers
+
+Do the [[generic FPGA-board setup|https://github.com/AWB-Tools/awb/wiki//fpga-hardware-setup]].
+
+h3. Install the ACP software
+
+Obtain and install the NALLATECH libraries. NALLATECH seems to put these in /usr/local/nallatechAAL/AAL_ACP-<version>, having a link there to the 'current' version seems a good idea. 
+
+Note: We find the code distributed on the systems shipped around June/July of 2009 is broken and recommend a fresh install of what seems to be the same version. Source TBD.
+
+h2. User-level setup and use
+
+h3. User setup for NALLATECH libraries
+
+Add the following to your .bashrc
+
+<pre>
+export NALLATECH_ACP=<DIRECTORY-CONTAINING-NALLATECH-LIBRARIES>
+export LD_LIBRARY_PATH=${NALLATECH_ACP}/lib:${LD_LIBRARY_PATH}
+export AAL_REGISTRAR_DATABASE_PATH=${NALLATECH_ACP}/RegistrarRepository
+</pre>
+
+h3. Checkout the ACP package
+
+<pre>
+% cd <WORKSPACEDIR>
+% awb-shell checkout package platform-acp
+</pre>
+
+*Note:* Currently access to this repository is only available by request.
+
+h3. Run an example design
+
+Follow the instructions for [[building/running an example design|https://github.com/AWB-Tools/awb/wiki//AWB-example-build-GUI]], but select a model that uses the ACP FPGA environment, i.e., usually that will be a model with a name that ends in _acp.
+

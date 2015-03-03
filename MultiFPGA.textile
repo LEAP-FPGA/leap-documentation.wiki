@@ -1,0 +1,25 @@
+h1. MultiFPGA
+
+h2. Model of Computation 
+
+The LEAP multiFPGA compiler operates on programs consisting of latency-insensitive modules.  
+
+This model of computation are similar to "Kahn Process Networks":http://en.wikipedia.org/wiki/Kahn_process_networks . However, latency-insensitive channels do not have blocking reads. 
+
+h2. LIM Compilation Flow
+
+LIM compilation has a strong correspondence to the compilation of [[ soft connections|SYNTH_BOUNDARY]] for a single FPGA. Indeed, LIM compilation targeting a single FPGA is functionally equivalent to the basic LEAP [[soft_connections]] compilation flow. 
+
+h2. Input Files
+
+The multiple FPGA compiler accepts all LEAP connected_applications describe in terms of AWB .apm files. In addition to the .apm describing the program, two additional input files are required:
+
+* [[Environment File|Environment Description File]] describing the set of FPGAs to which the program will be mapped
+
+* [[Mapping File|Platform Mapping File]] describes how the program will be mapped onto the environment. Eventually this will be automated. 
+
+h2. Documentation
+
+document#15 (FPGA '12)
+
+document#17 (MIT '12)

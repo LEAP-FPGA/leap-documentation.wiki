@@ -1,0 +1,169 @@
+h1. ML605 and VC707 PCIE Troubleshooting
+
+h2. Programming Issues
+
+The most common issues at programming time fall into two categories: _how to program_ and _what to program_
+
+To test programming the FPGA we provide golden bitfiles.  These bitfiles are known to work on our testing configuration.  You can use them to test both FPGA programming and the integrity of the PCIE link.
+
+* "VC707 -- hello_world":http://asim.csail.mit.edu/download/bitfiles/hello_hybrid_vc707_vivado_par.bit  (20MB)
+* "ML605 -- hello_world":http://asim.csail.mit.edu/download/bitfiles/hello_hybrid_ml605_par.bit  (8.8MB)
+
+h3. How To Program
+
+Xilinx FPGA programming occurs through the Xilinx supplied tool, Impact.  Most errors involving how to program result from improper permissions for the vendor tools. The first step in debugging a new setup is programming the FPGA by hand with Impact, using the golden bitfile.  If this fails, refer to [[mit-6.375:Setting_up_EDK_101]] for information on how to setup the Xilinx programming cable.  
+
+Once the FPGA is programmed with the golden bitfile, you may need to reboot your system.  Reboot is usually necessary for desktop class machines, since these do not support hot-plug capabilities in the PCI-E controller hardware.  Some servers do support hot-plug and do not require a reboot, although reboot will not impact them. 
+
+Note that during the reboot the FPGA must retain power, so as not to lose the program.  Once this reboot is completed, use lspci to verify that the FPGA is visible.  You should see something like:
+
+<pre>
+% sudo lspci -vv
+
+01:00.0 RAM memory: Device 1be7:b100
+        Subsystem: Device 1be7:b100
+        Control: I/O+ Mem+ BusMaster+ SpecCycle- MemWINV- VGASnoop- ParErr- Stepping- SERR- FastB2B- DisINTx-
+        Status: Cap+ 66MHz- UDF- FastB2B- ParErr- DEVSEL=fast >TAbort- <TAbort- <MAbort- >SERR- <PERR- INTx-
+        Latency: 0, Cache Line Size: 32 bytes
+        Region 0: Memory at f7e00000 (32-bit, non-prefetchable) [size=32K]
+        Capabilities: <access denied>
+        Kernel driver in use: bluenoc
+
+</pre>
+
+Here, we see the magic number of the FPGA PCI-E device, 1be7:b100.  Also, note that the OS has loaded the bluenoc device.  This will happen if you have [[installed|Linux_drivers]] the bluenoc driver.
+
+h3. What to Program
+
+At programming time, [[leap-fpga-ctrl|Leap-fpga-ctrl]] attempts to discover and program system devices.  Since bringing up a device typically involves interacting system-specific features, e.g. hardware, loading drivers, setting permissions, etc. leap-fpga-ctrl requires several scripts to inform it of how to take certain actions.  If leap-fpga-ctrl's configuration files are not correctly parameterized, programming can fail.
+
+An example of such a failure is shown below:
+
+<pre>
+fw1811@fw1811:~/Downloads/hello_hybrid_vc707_vivado/bm/null$ ./run 
+Reserving VC707
+program 1 /dev/bluenoc_0000:04:00.0
+Programming device: /dev/bluenoc_0000:04:00.0
+Failed to program FPGA
+</pre>
+
+To understand the cause of the error, examine @FPGA_programming.log@:
+
+<pre>
+INFO:iMPACT - Digilent Plugin: Plugin Version: 2.4.4
+INFO:iMPACT - Digilent Plugin: Opening device : "SN:210201234286".
+ERROR:iMPACT - Digilent Plugin: failed to open device (DmgrOpenEx, erc = 3072).
+Signature        False               
+KeepSVF              False               
+ConcurrentMode       False               
+UseHighz             False               
+ConfigOnFailure      Stop                
+UserLevel            Novice              
+MessageLevel         Detailed            
+svfUseTime           false               
+SpiByteSwap          Auto_Correction     
+AutoInfer            false               
+SvfPlayDisplayComments false               
+
+</pre>
+
+Here the error suggests that the device serial number for the FPGA is incorrect.  Programmer should examine LEAP's [[config|Leap-fpga-ctrl#/etc/leap/config/]] to set the correct serial number.
+
+h2. PCIe
+
+leap-fpga-ctrl may terminate with the error message:
+<pre>
+Reserving VC707
+FPGA is already programmed (signature match)...
+deactivate 1 /dev/bluenoc_0000:01:00.0
+Disabling PCIe device...
+activate 1 /dev/bluenoc_0000:01:00.0
+Enabling PCIe device...
+Activating device: VC707 1 /dev/bluenoc_0000:01:00.0
+ Enabling FPGA device vc707.0 access...
+hello_hybrid_vc707_vivado_sw.exe: sw/model/pcie-bluenoc.cpp:131: bool PCIE_DEVICE_CLASS::Init(): Assertion `board_info.is_active' failed.
+sh: line 1:  3363 Aborted                 (core dumped) ../../pm/.//sw/obj/hello_hybrid_vc707_vivado_sw.exe --modeldir=../../pm/./ --workload=null --param FPGA_DEV_PATH="/dev/bluenoc_0000:01:00.0" --global-strings='../../pm/.//hello_hybrid_vc707_vivado.str' --global-strings='../../pm/.//hello_hybrid_vc707_vivado.str' 2>&1
+Model exited with status 134
+ Disabling FPGA device vc707.0 access...
+</pre>
+
+The problem is caused by an incorrect setting of the PCIe sockets in the configuration and control scripts. LEAP's PCIe device management requires knowledge of specific system addressing. For example, lspci shows:
+
+<pre>
+00:00.0 Host bridge: Intel Corporation Xeon E3-1200 v2/3rd Gen Core processor DRAM Controller (rev 09)
+00:01.0 PCI bridge: Intel Corporation Xeon E3-1200 v2/3rd Gen Core processor PCI Express Root Port (rev 09)
+00:02.0 VGA compatible controller: Intel Corporation Xeon E3-1200 v2/3rd Gen Core processor Graphics Controller (rev 09)
+00:14.0 USB controller: Intel Corporation 7 Series/C210 Series Chipset Family USB xHCI Host Controller (rev 04)
+00:19.0 Ethernet controller: Intel Corporation 82579LM Gigabit Network Connection (rev 04)
+00:1a.0 USB controller: Intel Corporation 7 Series/C210 Series Chipset Family USB Enhanced Host Controller #2 (rev 04)
+00:1b.0 Audio device: Intel Corporation 7 Series/C210 Series Chipset Family High Definition Audio Controller (rev 04)
+00:1d.0 USB controller: Intel Corporation 7 Series/C210 Series Chipset Family USB Enhanced Host Controller #1 (rev 04)
+00:1e.0 PCI bridge: Intel Corporation 82801 PCI Bridge (rev a4)
+00:1f.0 ISA bridge: Intel Corporation Q77 Express Chipset LPC Controller (rev 04)
+00:1f.2 SATA controller: Intel Corporation 7 Series/C210 Series Chipset Family 6-port SATA Controller [AHCI mode] (rev 04)
+00:1f.3 SMBus: Intel Corporation 7 Series/C210 Series Chipset Family SMBus Controller (rev 04)
+01:00.0 RAM memory: Device 1be7:b100
+</pre>
+
+The last row œôòü01:00.0 RAM memory: Device 1be7:b100œôòý is the FPGA card at socket 01:00.0. This socket address (bus_id) must be used in both the configuration script /usr/etc/leap/config and board control script, e.g. /usr/share/leap/scripts/VC707. The latter script also needs to know the socket address of the PCIe hot-plug controller:
+<pre>
+#!/bin/sh -p
+
+##
+## Configuration script for Xilinx VC707 FPGA boards.
+##
+
+# Keep user from messing with PATH when running as root
+PATH=/sbin:/bin:/usr/sbin:/usr/bin
+export PATH
+unset LD_LIBRARY_PATH
+
+echo $*
+function usage()
+{
+    echo "Usage: $0 <program|activate> <device id> <driver>"
+    exit 1
+}
+
+if [ $# -ne 3 ]; then
+    usage
+fi
+
+arg_command="$1"
+arg_devid="$2"
+arg_driver="$3"
+
+# Hot-plug controller for enabling/disabling while programming
+bus_id=`leap-fpga-ctrl --dev=${arg_devid} --getconfig=bus_id`
+pci_devname="^${bus_id}"
+case "$bus_id" in
+  "0000:01:00.0 ")
+    pci_enable="/sys/devices/pci0000:00/0000:00:01.0/rescan" 
+    pci_disable="/sys/devices/pci0000:00/0000:00:01.0/${bus_id}/remove"
+...
+</pre>
+
+The socket address 0000:00:01.0 is the PCIe hot-plug controller. Discovering the PCIe address of the hot-plug controller for a specific card requires examination of individual system hardware. Tools like lspci and dmesg can be helpful in finding these values. Searching for the Bluenoc driver in the PCI device tree is a good way to start:
+Run
+<pre>
+find /sys/devices/ -type l -ilname "*bluenoc*"œôòù
+</pre>
+In this example, it returns:
+<pre>
+/sys/devices/pci0000:00/0000:00:01.0/0000:01:00.0/driver
+</pre>
+
+Examining the file representation of the PCIe drivers can also help:
+Examine the output of "dmesg | grep 'pci'" or "dmesg | grep œôòøbluenocœôòù", or search manually for the link to Bluenoc, for example:
+<pre>
+ls -l /sys/devices/pci0000:00
+ls -l /sys/devices/pci0000:00/0000:00:01.0
+ls -l /sys/devices/pci0000:00/0000:00:01.0/0000:01:00.0
+ls -l /sys/devices/pci0000:00/0000:00:01.0/0000:01:00.0/driver
+</pre>
+returns
+<pre>
+/sys/devices/pci0000:00/0000:00:01.0/0000:01:00.0/driver -> ../../../../bus/pci/drivers/bluenoc
+</pre>
+
+

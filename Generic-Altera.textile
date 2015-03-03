@@ -1,0 +1,16 @@
+h1. Generic Altera
+
+Altera provides good support for JTAG-based interfaces.  As result, LEAP supports most Altera platforms and chips using a basic JTAG driver.  This driver makes use of the USB programming cable to provide a basic, low-performance physical channel. 
+
+h2. Installing Altera Drivers
+
+A general description of setting up Altera boards can be found [[here|Altera]].  These instructions are sufficient to get the basic JTAG driver operational.
+
+h2. Known Supported Boards
+
+* Arria II Dev. Board
+* DE4
+* DE3
+* DE2
+
+Other boards are likely to also work. 

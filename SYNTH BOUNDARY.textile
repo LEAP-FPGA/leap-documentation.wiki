@@ -1,0 +1,38 @@
+h1. SYNTH BOUNDARY
+
+The SYNTH_BOUNDARY directive in LEAP denotes the presence of a latency-insensitive module.  
+
+h2. Syntax Example
+
+SYNTH_BOUNDARY must be declared as a parameter in a [[.awb|https://github.com/AWB-Tools/awb/wiki//Awb-file]] file.  Unlike normal parameters, the SYNTH_BOUNDARY parameter is handled specially and may be declared more than once. The following .awb shows a simple example of the syntax for declaring a SYNTH_BOUNDARY.
+
+<pre>
+%name Test application
+%desc A simple syntax example
+
+%provides connected_application
+
+%public  Test.bsv
+
+%param SYNTH_BOUNDARY mkConnectedApplication "name of synthesis boundary"
+
+</pre>
+
+The corresponding Bluespec module declaration in @Test.bsv@ looks like:
+
+<pre>
+module [CONNECTED_MODULE] mkConnectedApplication (Empty);
+</pre>
+
+SYNTH_BOUNDARY modules must have an @Empty@ interface.  Intuitively, this means that the module has no external interface. However, a SYNTH_BOUNDARY module may be CONNECTED_MODULE, meaning that it may have an arbitrary number of [[ soft connections|https://github.com/AWB-Tools/awb/wiki//AWB-tutorial-on-using-soft-connections]] coming in to or going out of the module in the hidden CONNECTED_MODULE interface.  These hidden FIFO interfaces will be managed internally by the LEAP compilation flow. 
+
+h2. SYNTH_BOUNDARY Compilation
+
+!https://asim.csail.mit.edu/redmine/attachments/138/logicalhierarchy.svg!
+
+The above diagrams shows the syntactic structure of a LEAP hardware design.  There are three SYNTH_BOUNDARIES, namely mkConnectedApplication, mkA, and mkB which communicate via soft connection, shown in the diagram as dotted arrows. At compile time, LEAP will flatten the hierarchical design into three separate Verilog modules, as shown in the diagram below.
+
+!https://asim.csail.mit.edu/redmine/attachments/139/logicalflattened.svg!
+
+Finally, LEAP will replace the logical soft connections with physical FIFOs.  This design is then fed into the backend implementation tools to produce an FPGA implementation.
+

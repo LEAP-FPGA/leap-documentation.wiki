@@ -1,0 +1,11 @@
+h1. RRR Architecture
+
+The following section discusses the physical architecture of RRR.
+
+
+h2. Complete RRR stack
+
+
+
+h2. RRR client/server 
+
