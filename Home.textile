@@ -24,10 +24,6 @@ Compilation of LEAP is also dependent on code from a few other libraries:
 * [[AWB - the Architect's Workbench|https://github.com/AWB-Tools/awb/wiki]] for composing LEAP modules into systems.
 * [[asimcore|https://github.com/Asim-Modeling/asimcore]] contains some required header files.
 
-###..
-** Doxygen:
-** * "Automatically generated":http://asim.csail.mit.edu/redmine/projects/leap/embedded/index.html from LEAP sources
-
 h2. LEAP facilities
 
 One of the chief difficulties in developing for FPGAs is interfacing with the physical devices attached to the FPGA.  LEAP abstracts the physical devices using a set of simple abstraction layers.  Additionally LEAP provides a library of generally useful services built on top of these abstraction layers. LEAP facilities include:
