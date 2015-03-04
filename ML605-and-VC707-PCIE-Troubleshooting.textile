@@ -11,7 +11,7 @@ To test programming the FPGA we provide golden bitfiles.  These bitfiles are kno
 
 h3. How To Program
 
-Xilinx FPGA programming occurs through the Xilinx supplied tool, Impact.  Most errors involving how to program result from improper permissions for the vendor tools. The first step in debugging a new setup is programming the FPGA by hand with Impact, using the golden bitfile.  If this fails, refer to [[mit-6.375:Setting_up_EDK_101]] for information on how to setup the Xilinx programming cable.  
+Xilinx FPGA programming occurs through the Xilinx supplied tool, Impact.  Most errors involving how to program result from improper permissions for the vendor tools. The first step in debugging a new setup is programming the FPGA by hand with Impact, using the golden bitfile.
 
 Once the FPGA is programmed with the golden bitfile, you may need to reboot your system.  Reboot is usually necessary for desktop class machines, since these do not support hot-plug capabilities in the PCI-E controller hardware.  Some servers do support hot-plug and do not require a reboot, although reboot will not impact them. 
 
@@ -105,7 +105,7 @@ The problem is caused by an incorrect setting of the PCIe sockets in the configu
 01:00.0 RAM memory: Device 1be7:b100
 </pre>
 
-The last row œôòü01:00.0 RAM memory: Device 1be7:b100œôòý is the FPGA card at socket 01:00.0. This socket address (bus_id) must be used in both the configuration script /usr/etc/leap/config and board control script, e.g. /usr/share/leap/scripts/VC707. The latter script also needs to know the socket address of the PCIe hot-plug controller:
+The last row Å“Ã´Ã²Ã¼01:00.0 RAM memory: Device 1be7:b100Å“Ã´Ã²Ã½ is the FPGA card at socket 01:00.0. This socket address (bus_id) must be used in both the configuration script /usr/etc/leap/config and board control script, e.g. /usr/share/leap/scripts/VC707. The latter script also needs to know the socket address of the PCIe hot-plug controller:
 <pre>
 #!/bin/sh -p
 
@@ -146,7 +146,7 @@ case "$bus_id" in
 The socket address 0000:00:01.0 is the PCIe hot-plug controller. Discovering the PCIe address of the hot-plug controller for a specific card requires examination of individual system hardware. Tools like lspci and dmesg can be helpful in finding these values. Searching for the Bluenoc driver in the PCI device tree is a good way to start:
 Run
 <pre>
-find /sys/devices/ -type l -ilname "*bluenoc*"œôòù
+find /sys/devices/ -type l -ilname "*bluenoc*"Å“Ã´Ã²Ã¹
 </pre>
 In this example, it returns:
 <pre>
@@ -154,7 +154,7 @@ In this example, it returns:
 </pre>
 
 Examining the file representation of the PCIe drivers can also help:
-Examine the output of "dmesg | grep 'pci'" or "dmesg | grep œôòøbluenocœôòù", or search manually for the link to Bluenoc, for example:
+Examine the output of "dmesg | grep 'pci'" or "dmesg | grep Å“Ã´Ã²Ã¸bluenocÅ“Ã´Ã²Ã¹", or search manually for the link to Bluenoc, for example:
 <pre>
 ls -l /sys/devices/pci0000:00
 ls -l /sys/devices/pci0000:00/0000:00:01.0
