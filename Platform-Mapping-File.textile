@@ -15,6 +15,6 @@ test_d -> FPGA1;
 
 Modules are mapped to two hypothetical FPGAs, @FPGA0@ and @FPGA1@.  Other FPGAs may exist in the environment, but no portion of the user program will be mapped.  These FPGAs may be used for communications route through and their resources may be incorporated into the design.  
 
-Module names are currently constrained to correspond to awb [[modules|https://github.com/AWB-Tools/awb/wiki//Glossary#Module]]-declared-as-a-[[.awb|SYNTH-BOUNDARY]] in its [[awb file:https://github.com/AWB-Tools/awb/wiki/Awb-file]]. In practice, this means that latency insensitive modules _must be unique_.
+Module names are currently constrained to correspond to awb [[modules|https://github.com/AWB-Tools/awb/wiki//Glossary#Module]] declared as a [[SYNTH_BOUNDARY|SYNTH-BOUNDARY]] in its [[.awb file|https://github.com/AWB-Tools/awb/wiki/Awb-file]]. In practice, this means that latency insensitive modules _must be unique_.
 
 Future refinements to the compiler should eliminate the need for this mapping file. 
