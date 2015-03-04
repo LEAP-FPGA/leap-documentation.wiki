@@ -13,6 +13,6 @@ h2. Supported Hardware Platforms
 
 * Xilinx [[ML605 and VC707]] PCIe boards (code in this repository)
 * Hitech Global Virtex-5 PCIe board (code in this repository)
-* [[Nallatech ACP|/platform-acp]] FSB-socketed FPGAs
+* [[Nallatech ACP|Nallatech-ACP-FSB-socketed-FPGAs]] FSB-socketed FPGAs
 * "Xilinx XUP V5 board":https://asim.csail.mit.edu/redmine/projects/show/leap-platforms-xupv5 
 * Bluesim-based simulation (code in this repository)
