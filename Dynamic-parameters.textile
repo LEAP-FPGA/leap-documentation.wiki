@@ -6,7 +6,7 @@ Dynamic parameters are guarded - dynamic parameters cannot be read by the hardwa
 
 h2. Syntax
 
-The creation of a dynamic parameter requires declarations in both an [[awb:.awb file]] and in the program source.
+The creation of a dynamic parameter requires declarations in both an [[AWB file|https://github.com/AWB-Tools/awb/wiki/Awb-file]] and in the program source.
 
 <pre>
 %param --dynamic SLEEP_TIME 128  "Time between attempts to transmit"
