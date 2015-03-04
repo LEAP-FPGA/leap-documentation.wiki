@@ -100,7 +100,7 @@ This directory contains user supplied platform scripts.  LEAP supports many diff
 As part of the LEAP installation, LEAP provides several example scripts.  The VC707 script is located here: source:tools/platforms/leap-fpga-ctrl/scripts/VC707.example 
 
 You can find detailed information about how to fill in the platform scripts here:
-* [[ML605 and VC707|ML605-and-VC707-PCIE-Troubleshooting]]
+* [[ML605 and VC707|ML605-and-VC707-PCIe-Troubleshooting]]
 
 Platform control scripts may perform activities at @program@, @activate@, or @deactivate@.  These scripts contain a number of system-specific variables which must be determined by the programmer for a specific system or class of systems. 
 

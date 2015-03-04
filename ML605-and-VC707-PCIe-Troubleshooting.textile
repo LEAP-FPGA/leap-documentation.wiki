@@ -1,10 +1,10 @@
-h1. ML605 and VC707 PCIE Troubleshooting
+h1. ML605 and VC707 PCIe Troubleshooting
 
 h2. Programming Issues
 
 The most common issues at programming time fall into two categories: _how to program_ and _what to program_
 
-To test programming the FPGA we provide golden bitfiles.  These bitfiles are known to work on our testing configuration.  You can use them to test both FPGA programming and the integrity of the PCIE link.
+To test programming the FPGA we provide golden bitfiles.  These bitfiles are known to work on our testing configuration.  You can use them to test both FPGA programming and the integrity of the PCIe link.
 
 * "VC707 -- hello_world":http://asim.csail.mit.edu/download/bitfiles/hello_hybrid_vc707_vivado_par.bit  (20MB)
 * "ML605 -- hello_world":http://asim.csail.mit.edu/download/bitfiles/hello_hybrid_ml605_par.bit  (8.8MB)

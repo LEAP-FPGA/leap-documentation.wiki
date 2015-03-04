@@ -155,4 +155,4 @@ Note the presence of @bluenoc@ in @/sys/devices/@.
 
 h2. Troubleshooting
 
-This [[page|ML605-and-VC707-PCIE-Troubleshooting]] contains some common error cases.
+This [[page|ML605-and-VC707-PCIe-Troubleshooting]] contains some common error cases.

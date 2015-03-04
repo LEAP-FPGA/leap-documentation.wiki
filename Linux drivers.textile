@@ -16,5 +16,5 @@ make
 make install
 </pre>
 
-Once the BlueNoC driver is installed, you can verify it with the [[golden bitfiles|ML605_and_VC707_PCIE_Troubleshooting]]
+Once the BlueNoC driver is installed, you can verify it with the [[golden bitfiles|ML605_and_VC707_PCIe_Troubleshooting]]
  
