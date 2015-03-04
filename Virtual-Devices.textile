@@ -6,7 +6,7 @@ h2. General Virtual Device Architecture
 
 The following image shows a generalized virtual device implementation.
 
-!VirtualDevice.png!
+!images/VirtualDevice.png!
 
 Virtual device implementations typically involve two layers.  The top layer is the virtual device interface, a HAL-like interface based on [[Soft connections]].  The user program is written against this interface, which is portable across platforms.  The virtual device layer interfaces with a device-specific driver, which can and will change across platforms.  By insulating the User program from the particulars of a physical platform, LEAP maintains a high degree of portability and implementation flexibility.  
 
