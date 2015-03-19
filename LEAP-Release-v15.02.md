@@ -46,3 +46,28 @@ And finally, install LEAP:
 apt-get install leap leap-platforms leap-multifpga
 </pre>
 
+# Installation on Ubuntu 12.04
+
+Although we recommend new installations use Ubuntu 14.04, we have also provided v15.02 packages for 12.04.  If you already have an AWB installation, apt-get upgrade should pick up the new version.   
+
+Add the file /etc/apt/sources.list.d/asim.list with the following content:
+
+<pre>
+## LEAP Repository
+
+deb http://asim.csail.mit.edu/apt/releases/ubuntu precise main
+deb-src http://asim.csail.mit.edu/apt/releases/ubuntu precise main
+
+</pre>
+
+Next, update your repository information:
+
+<pre>
+apt-get update
+</pre>
+
+And finally, install LEAP: 
+
+<pre>
+apt-get install leap leap-platforms leap-multifpga
+</pre>
