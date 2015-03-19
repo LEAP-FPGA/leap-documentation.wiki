@@ -4,7 +4,7 @@ The Latency-insensitive Environment for Application Programming (LEAP) is a set 
 
 h2. Releases
 
-The latest LEAP release is version [[15.02|LEAP-Release-v15.02]]. Debian packages are available for Ubuntu 14.04 "Trusty".
+The latest LEAP release is version [[15.02|LEAP-Release-v15.02]]. Debian packages are available for Ubuntu 14.04 "Trusty" and 12.04 "Precise".
 
 h2. License
 
