@@ -13,3 +13,7 @@ The top level SConstruct contains a representation of the full program source, w
 h2. Interface compilation
 
 The first stage of LEAP compilation is producing the interface between host and FPGA, [[RRR]].
+
+h2. Anatomy of a LEAP program
+
+LEAP compilation is somewhat complex.  The following picture gives an overview of 
