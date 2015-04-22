@@ -18,4 +18,4 @@ h2. Anatomy of a LEAP program
 
 LEAP compilation is somewhat complex.  The following picture gives an overview of the verilog anatomy of a LEAP program. 
 
-!https://github.com/LEAP-FPGA/leap-documentation/blob/master/graphics/2015.04.22.LEAPVerilogAnatomy.pdf!
+!https://raw.githubusercontent.com/LEAP-FPGA/leap-documentation/master/graphics/2015.04.22.LEAPVerilogAnatomy.png!
