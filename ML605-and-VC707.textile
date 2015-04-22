@@ -59,14 +59,14 @@ The board should now be programmable using hot-plug immediately after booting.
 
 h2. Setting Up Automated Programming
 
-LEAP attempts to provide coarse-grained management of system-level FPGA resources, through [[leap:Leap-fpga-ctrl]]. In order for LEAP to achieve this, the programmer must describe the board level resources in the system. 
+LEAP attempts to provide coarse-grained management of system-level FPGA resources, through [[leap-fpga-ctrl]]. In order for LEAP to achieve this, the programmer must describe the board level resources in the system. 
 LEAP provides a sample script for the VC707: source:tools/platforms/leap-fpga-ctrl/scripts/VC707.example
 
 Some edits are necessary, as shown in the attached document below.  Discovering the PCIe address for a specific card requires examination of individual system hardware.  Tools like @lspci@ and @dmesg@ can be helpful in finding these values.  Examining the file representation of the PCIe drivers can also help, as shown:
 
 <pre>
 [keflemin-vs-fpga-4 mem_test_hybrid_vc707_vivado_synplify(22)] dmesg
-τσ¦
+Ε“Γ΄Γ³Β¦
 [9741920.272210] pci 0000:04:00.0: reg 10 32bit mmio: [0x000000-0x007fff]
 [9741920.272301] pci 0000:04:00.0: PME# supported from D0 D1 D2 D3hot
 [9741920.272313] pci 0000:04:00.0: PME# disabled
