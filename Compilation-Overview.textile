@@ -22,7 +22,7 @@ LEAP compilation is somewhat complex.  The following picture gives an overview o
 
 LEAP programs consist of two parts: the user program and the platform, which contains the various support logic to run the user program. 
 
-mk_build_tree_Wrapper: managing the user code
+h3. mk_build_tree_Wrapper: managing the user code
 
 LEAP views user programs as collections of latency-insensitive modules defined by named latency-insensitive communications channels.  In some sense, modules are all peers and hierarchy is created by the programmer using naming conventions.  On the other hand, Verilog, Bluespec and other HDLs are hierarchical.  Thus, some structure is needed to convert between the unstructured view of LEAP and the hierarchical view of HDL.  We call this structure the "build tree."  Build tree is constructed at compile time by LEAP, and converts the flat collection of user modules in to a hierarchy.  This hierarchy tries to optimize for compilation time -- user modules are separated based on heuristics which speed the compilation of the Bluespec compiler.  All internal nodes of the tree are compiler-generated.  User latency-insensitive modules are leaf nodes in the tree.   
 
