@@ -36,6 +36,5 @@ LEAP's core libraries are installed, and we can now proceed to building a test a
 
 h2. Running @Hello World@
 
-Once LEAP is installed, the following slides give a detailed description of building and running the @Hello Wolrd@ program document#27.
-
+Once LEAP is installed, "these slides":https://github.com/LEAP-FPGA/leap-documentation/docs/talks/201401-LEAP-HelloWorld.pptx  give a detailed description of building and running the @Hello Wolrd@ program.
 
