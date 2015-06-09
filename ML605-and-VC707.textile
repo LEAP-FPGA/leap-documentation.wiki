@@ -153,6 +153,18 @@ lrwxrwxrwx 1 root root    0 2014-09-01 15:01 module -> ../../../../module/blueno
 
 Note the presence of @bluenoc@ in @/sys/devices/@.
 
+h3. Caching PCIE state
+
+On some machines, especially desktop-class machines, reprogramming the FPGA results in the operating system "forgetting" key parameters, such as the PCIE memory mapping.  To fix this, LEAP caches its known PCIE configuration and reloads this configuration each time the FPGA is reprogrammed. 
+
+To obtain the PCIE configuration, load a golden bitfile (see above), and then
+
+<pre>
+%cat /sys/bus/pci/devices/${bus_id}/config > /usr/share/leap/state/${bus_id}_config
+</pre>
+
+The LEAP supplied board script provides an example of reloading this file at run time. 
+
 h2. Troubleshooting
 
 This [[page|ML605-and-VC707-PCIe-Troubleshooting]] contains some common error cases.
