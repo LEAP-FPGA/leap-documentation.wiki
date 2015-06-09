@@ -6,6 +6,7 @@ The most common issues at programming time fall into two categories: _how to pro
 
 To test programming the FPGA we provide golden bitfiles.  These bitfiles are known to work on our testing configuration.  You can use them to test both FPGA programming and the integrity of the PCIe link.
 
+* "VC709 -- hello_world":http://asim.csail.mit.edu/download/bitfiles/hello_hybrid_vc709_vivado_par.bit  (5.2MB)
 * "VC707 -- hello_world":http://asim.csail.mit.edu/download/bitfiles/hello_hybrid_vc707_vivado_par.bit  (20MB)
 * "ML605 -- hello_world":http://asim.csail.mit.edu/download/bitfiles/hello_hybrid_ml605_par.bit  (8.8MB)
 
