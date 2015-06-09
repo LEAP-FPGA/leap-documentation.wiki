@@ -163,6 +163,8 @@ To obtain the PCIE configuration, load a golden bitfile (see above), and then
 %cat /sys/bus/pci/devices/${bus_id}/config > /usr/share/leap/state/${bus_id}_config
 </pre>
 
+Some versions of Linux may use a different path, but this is the path used by Ubuntu.  You can verify that you have the correct device by checking the <pre><code>driver</code></pre> file, which should point to bluenoc.
+
 The LEAP supplied board script provides an example of reloading this file at run time. 
 
 h2. Troubleshooting
