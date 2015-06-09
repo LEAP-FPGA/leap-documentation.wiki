@@ -168,3 +168,9 @@ returns
 </pre>
 
 
+h3. Reprogramming
+
+LEAP provides mechanisms for programming the FPGA without rebooting.  This involves caching and reloading the PCIE  device configuration dynamically, as documented [[here.|ML605-and-VC707#caching-pcie-state]]
+
+If reprogramming is not configured correctly, errors can result:
+
