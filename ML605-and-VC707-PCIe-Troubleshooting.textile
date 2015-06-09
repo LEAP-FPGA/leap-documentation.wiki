@@ -174,3 +174,29 @@ LEAP provides mechanisms for programming the FPGA without rebooting.  This invol
 
 If reprogramming is not configured correctly, errors can result:
 
+<pre>
+Reserving VC707
+ Disabling FPGA device vc707.0 access...
+ Enabling FPGA device vc707.0 access...
+PCIe write error:  only wrote 32 of 288 bytes
+Model exited with status 1
+ Disabling FPGA device vc707.0 access...
+</pre>
+
+The following is a bit more serious, and may require a reboot. 
+
+<pre>
+Reserving VC707
+ Disabling FPGA device vc707.0 access...
+ Enabling FPGA device vc707.0 access...
+luenoc-ioctl: bluenoc-ioctl.c:110: main: Assertion `board_info.is_active' failed.
+/usr/share/leap/scripts/VC707: line 56: 81638 Aborted                 /usr/local/bin/bluenoc-ioctl ${arg_driver} "activate"
+Activating device: VC707 0 /dev/bluenoc_0000:04:00.0
+ Enabling FPGA device vc707.0 access...
+../../pm/.//sw/obj/hello_hybrid_vc707_vivado_sw.exe --modeldir=../../pm/./ --workload=null  --param FPGA_DEV_PATH="/dev/bluenoc_0000:04:00.0" --global-strings='../../pm/.//hello_hybrid_vc707_vivado.str' --global-strings='../../pm/.//hello_hybrid_vc707_vivado.str'
+sh: line 1: 81646 Aborted                 ../../pm/.//sw/obj/hello_hybrid_vc707_vivado_sw.exe --modeldir=../../pm/./ --workload=null --param FPGA_DEV_PATH="/dev/bluenoc_0000:04:00.0" --global-strings='../../pm/.//hello_hybrid_vc707_vivado.str' --global-strings='../../pm/.//hello_hybrid_vc707_vivado.str' 2>&1
+Model exited with status 134
+hello_hybrid_vc707_vivado_sw.exe: sw/model/pcie-bluenoc.cpp:131: bool PCIE_DEVICE_CLASS::Init(): Assertion `board_info.is_active' failed.
+Disabling FPGA device vc707.0 access...
+</pre>
+
