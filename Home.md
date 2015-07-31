@@ -74,10 +74,11 @@ h2. Bluespec
 
 LEAP is written in Bluespec System Verilog.  Applications written in Bluespec can take advantage of all LEAP features.  Applications written in any synthesizable language can connect to LEAP services through shims.
 
-* "Bluespec documentation":http://wiki.bluespec.com/Home/BSV-Documentation
-* "Getting started":http://wiki.bluespec.com/Home/Getting-Started
-* Very brief "Bluespec introduction":http://asim.csail.mit.edu/redmine/attachments/download/152/201403_Bluespec_Bare_Minimum.pptx for LEAP users
+* [Bluespec documentation](http://wiki.bluespec.com/Home/BSV-Documentation)
+* [Getting started](http://wiki.bluespec.com/Home/Getting-Started)
+* Very brief [Bluespec introduction](http://asim.csail.mit.edu/redmine/attachments/download/152/201403_Bluespec_Bare_Minimum.pptx) for LEAP users
 
 h2. Tutorials
 
-We will be presenting a [[LEAP tutorial|Tutorial_FPL2014]] at "FPL 2014":http://www.fpl2014.org/ in Munich, Germany.
+* We will be presenting a [[LEAP tutorial|Tutorial-FPL2015]] focused on HLS at [FPL 2015](http://www.fpl2015.org/) in London.
+* [[LEAP tutorial|Tutorial-FPL2014]] at [FPL 2014](http://www.fpl2014.org/) in Munich.
