@@ -25,6 +25,7 @@ Slides:
 * [LEAP overview](https://github.com/LEAP-FPGA/leap-documentation/blob/master/docs/talks/201509-FPL-Tutorial/201509_LEAP_FPL_Tutorial_01_Overview.pptx?raw=true)
 * [Virtual machine installation](https://github.com/LEAP-FPGA/leap-documentation/blob/master/docs/talks/201509-FPL-Tutorial/201509_LEAP_FPL_Tutorial_02_Installation.pptx?raw=true)
 * [Hello world tutorial](https://github.com/LEAP-FPGA/leap-documentation/blob/master/docs/talks/201509-FPL-Tutorial/201509_LEAP_FPL_Tutorial_03_HelloWorld.pptx?raw=true)
+* [Connecting HLS-generated code](https://github.com/LEAP-FPGA/leap-documentation/blob/master/docs/talks/201509-FPL-Tutorial/201509_LEAP_FPL_Tutorial_05_HLS.pptx?raw=true)
 
 Presenters:
 
