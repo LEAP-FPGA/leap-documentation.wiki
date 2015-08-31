@@ -20,6 +20,12 @@ This half-day tutorial will cover:
 * Connecting HLS-generated kernels to LEAP-generated, application-specific, complex cache hierarchies.
 * Installing a virtual machine and walking through compiling a sample application.
 
+Slides:
+
+* [LEAP overview](https://github.com/LEAP-FPGA/leap-documentation/blob/master/docs/talks/201509-FPL-Tutorial/201509_LEAP_FPL_Tutorial_01_Overview.pptx?raw=true)
+* [Virtual machine installation](https://github.com/LEAP-FPGA/leap-documentation/blob/master/docs/talks/201509-FPL-Tutorial/201509_LEAP_FPL_Tutorial_02_Installation.pptx?raw=true)
+* [Hello world tutorial](https://github.com/LEAP-FPGA/leap-documentation/blob/master/docs/talks/201509-FPL-Tutorial/201509_LEAP_FPL_Tutorial_03_HelloWorld.pptx?raw=true)
+
 Presenters:
 
 Michael Adler is a member of the Technology Pathfinding and Innovation (TPI) group at Intel. After beginning his career on compiler back ends he has moved down the hierarchy toward processor simulation and microarchitecture research. His research is focused on the challenges of rapid specification of complex reconfigurable systems.
