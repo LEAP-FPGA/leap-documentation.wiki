@@ -6,7 +6,7 @@ At its lowest level, LEAP views the FPGA as a collection of physical device: PCI
 
 An example "physical platform":https://github.com/LEAP-Core/leap-platforms/tree/master/modules/bluespec/common/fpgaenv/physical-platform/pci-express-generic is shown here:
 
-`
+```
 // PHYSICAL_DRIVERS
 
 // This represents the collection of all platform capabilities which the
@@ -136,6 +136,6 @@ module [CONNECTED_MODULE] mkPhysicalPlatform
     endinterface
                
 endmodule
-` 
+```
 
 
